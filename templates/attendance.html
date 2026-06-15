@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Records</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        img{
+            border-radius:50%;
+            object-fit:cover;
+        }
+
+        table{
+            border-collapse:collapse;
+            width:95%;
+            margin:auto;
+        }
+
+        th,td{
+            border:1px solid #ddd;
+            padding:10px;
+            text-align:center;
+        }
+
+        th{
+            background:#007bff;
+            color:white;
+        }
+    </style>
+
+</head>
+<body>
+
+<h1>Attendance Records</h1>
+
+<form method="POST">
+    <input type="date" name="attendance_date" required>
+    <button type="submit">Search</button>
+</form>
+
+<br>
+
+<table>
+
+<tr>
+    <th>Photo</th>
+    <th>Student ID</th>
+    <th>Name</th>
+    <th>Date</th>
+    <th>Time</th>
+    <th>Status</th>
+</tr>
+
+{% for row in records %}
+
+<tr>
+
+    <td>
+        <img
+        src="{{ url_for('static', filename=row[0]) }}"
+        width="80"
+        height="80">
+    </td>
+
+    <td>{{ row[1] }}</td>
+    <td>{{ row[2] }}</td>
+    <td>{{ row[3] }}</td>
+    <td>{{ row[4] }}</td>
+    <td>{{ row[5] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

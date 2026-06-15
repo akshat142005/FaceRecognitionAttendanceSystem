@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+
+dataset/
+trainer.yml
+
+attendance_report.xlsx
+
+.env
+venv/
